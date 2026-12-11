@@ -552,6 +552,7 @@ const activities = [
   { day:'שלישי',  kid:'יובל', act:'שחייה',          start:'17:30', end:'18:30', shared:true },
   { day:'שלישי',  kid:'עופר', act:'שחייה',          start:'17:30', end:'18:30', shared:true },
   { day:'שלישי',  kid:'אורי', act:'חליל צד',        start:'18:45', end:'19:30' },
+  { day:'שלישי',  kid:'אורי', act:'לימוד עם סבא',   start:'19:00', end:'20:00' },
   { day:'שלישי',  kid:'אורי', act:'ת"ת – לימוד גמרא', start:'20:00', end:'21:00' },
 
   { day:'רביעי',  kid:'יובל', act:'קפוארה',        start:'16:15', end:'17:00' },
@@ -560,11 +561,11 @@ const activities = [
   // paused until ~Jan 2027 (teacher on leave)
   // { day:'רביעי',  kid:'נטע',  act:'תזמורת',        start:'16:00', end:'16:45' },
   { day:'רביעי',  kid:'נטע',  act:'קפוארה',        start:'18:45', end:'19:45' },
+  { day:'רביעי',  kid:'אורי', act:'נובה-קיד',      start:'21:00', end:'21:25' },
 
   { day:'חמישי',  kid:'יובל', act:'כדורגל',         start:'16:00', end:'17:15' },
   { day:'חמישי',  kid:'אורי', act:'אנגלית',         start:'17:30', end:'18:15' },
   { day:'חמישי',  kid:'נטע',  act:'אנגלית',         start:'16:45', end:'17:30' },
-  { day:'חמישי',  kid:'אורי', act:'נובה-קיד',      start:'19:00', end:'19:25' },
   { day:'חמישי',  kid:'נטע',  act:'נובה-קיד',      start:'19:30', end:'19:55' },
   { day:'חמישי',  kid:'אורי', act:'ת"ת – לימוד גמרא', start:'20:00', end:'21:00' },
 ];
@@ -586,7 +587,7 @@ function visibleUnscheduled(){
 // ---------- time helpers ----------
 const DAY_START = 15*60; // 15:00
 const ROW_MIN = 5;
-const TOTAL_ROWS = (21*60 - DAY_START) / ROW_MIN; // 72 rows, until 21:00
+const TOTAL_ROWS = (21*60 + 30 - DAY_START) / ROW_MIN; // 78 rows, until 21:30
 
 function toMin(t){
   const [h,m] = t.split(':').map(Number);
