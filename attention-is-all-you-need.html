@@ -53,6 +53,9 @@ body.dark figcaption{color:#aaa;}
 #dim-toggle{white-space:nowrap;}
 #toolbar .pass-btn.on,#toolbar #dim-toggle.on{font-weight:600;background:rgba(127,127,127,.18);}
 #pass-legend{font-size:12px;opacity:.75;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#toolbar{flex-wrap:wrap;}
+#content table{display:block;max-width:100%;overflow-x:auto;}
+@media (max-width:600px){#pass-legend{display:none;}}
 :root{--p1:rgba(255,205,0,.32);--p2:rgba(70,150,255,.22);--p3:rgba(40,190,100,.24);--p4:rgba(255,100,170,.24);}
 #pb1{border-bottom-color:rgb(255,205,0);} #pb2{border-bottom-color:rgb(70,150,255);}
 #pb3{border-bottom-color:rgb(40,190,100);} #pb4{border-bottom-color:rgb(255,100,170);}
@@ -398,10 +401,7 @@ resulting in the final values, as depicted in Figure 2.</p>
 <p>Multi-head attention allows the model to jointly attend to
 information from different representation subspaces at different
 positions. With a single attention head, averaging inhibits this.</p>
-<p><span class="math inline">\(\mathrm { M u l t i H e a d } ( Q , K , V
-) = \mathrm { C o n c a t } ( \mathrm { h e a d } _ { 1 } , . . . ,
-\mathrm { h e a d _ { h } } ) W ^ { O }\)</span> where headi =
-Attention(QWQ i , KW K i , V WV i )</p>
+<p><span class="math display">\[\begin{aligned}\mathrm{MultiHead}(Q, K, V) &= \mathrm{Concat}(\mathrm{head}_1, \ldots, \mathrm{head}_h)W^O \\ \text{where}\ \mathrm{head}_i &= \mathrm{Attention}(QW_i^Q, KW_i^K, VW_i^V)\end{aligned}\]</span></p>
 <p>Where the projections are parameter matrices <span
 class="math inline">\(W _ i ^ Q \in \mathbb { R } ^ { d _ { \mathrm { m
 a d e l } } \times d _ { k } }\)</span> , <span class="math inline">\(W
